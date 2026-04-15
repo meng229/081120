@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript基础知识练习</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .exercise {
+            background-color: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>JavaScript基础知识练习</h1>
+
+    <div class="exercise">
+        <h2>1. 变量的定义与类型</h2>
+        <div class="result" id="varResult"></div>
+    </div>
+
+    <div class="exercise">
+        <h2>2. 表达式与运算符</h2>
+        <div class="result" id="exprResult"></div>
+    </div>
+
+    <div class="exercise">
+        <h2>3. 流程控制</h2>
+        <div class="result" id="flowResult"></div>
+    </div>
+
+    <div class="exercise">
+        <h2>4. 函数</h2>
+        <div class="result" id="funcResult"></div>
+    </div>
+
+    <script>
+        // 1. 变量的定义与类型
+        console.log("=== 变量的定义与类型 ===");
+        
+        // 变量定义
+        var name = "Alice";
+        let age = 30;
+        const pi = 3.14;
+        
+        // 变量类型
+        let isStudent = true;
+        let scores = [85, 90, 95];
+        let person = {
+            name: "Bob",
+            age: 25,
+            isStudent: false
+        };
+        let emptyValue = null;
+        let undefinedValue;
+        
+        // 显示结果
+        let varResult = document.getElementById('varResult');
+        varResult.innerHTML = `
+            <strong>变量定义：</strong><br>
+            name: ${name} (${typeof name})<br>
+            age: ${age} (${typeof age})<br>
+            pi: ${pi} (${typeof pi})<br>
+            isStudent: ${isStudent} (${typeof isStudent})<br>
+            scores: ${scores} (${typeof scores})<br>
+            person: ${JSON.stringify(person)} (${typeof person})<br>
+            emptyValue: ${emptyValue} (${typeof emptyValue})<br>
+            undefinedValue: ${undefinedValue} (${typeof undefinedValue})
+        `;
+        
+        console.log("Name:", name, "Type:", typeof name);
+        console.log("Age:", age, "Type:", typeof age);
+        console.log("PI:", pi, "Type:", typeof pi);
+        console.log("Is Student:", isStudent, "Type:", typeof isStudent);
+        console.log("Scores:", scores, "Type:", typeof scores);
+        console.log("Person:", person, "Type:", typeof person);
+        console.log("Empty Value:", emptyValue, "Type:", typeof emptyValue);
+        console.log("Undefined Value:", undefinedValue, "Type:", typeof undefinedValue);
+
+        // 2. 表达式与运算符
+        console.log("\n=== 表达式与运算符 ===");
+        
+        let a = 10;
+        let b = 5;
+        
+        let sum = a + b;
+        let difference = a - b;
+        let product = a * b;
+        let quotient = a / b;
+        let remainder = a % b;
+        let power = a ** b;
+        
+        let isGreater = a > b;
+        let isEqual = a === b;
+        
+        let exprResult = document.getElementById('exprResult');
+        exprResult.innerHTML = `
+            <strong>表达式与运算符：</strong><br>
+            ${a} + ${b} = ${sum}<br>
+            ${a} - ${b} = ${difference}<br>
+            ${a} * ${b} = ${product}<br>
+            ${a} / ${b} = ${quotient}<br>
+            ${a} % ${b} = ${remainder}<br>
+            ${a} ** ${b} = ${power}<br>
+            ${a} > ${b} = ${isGreater}<br>
+            ${a} === ${b} = ${isEqual}
+        `;
+        
+        console.log("Sum:", sum);
+        console.log("Difference:", difference);
+        console.log("Product:", product);
+        console.log("Quotient:", quotient);
+        console.log("Remainder:", remainder);
+        console.log("Power:", power);
+        console.log("Is Greater:", isGreater);
+        console.log("Is Equal:", isEqual);
+
+        // 3. 流程控制
+        console.log("\n=== 流程控制 ===");
+        
+        // if-else 语句
+        let ageCheck = 18;
+        let ageMessage = "";
+        
+        if (ageCheck < 18) {
+            ageMessage = "未成年";
+        } else if (ageCheck >= 18 && ageCheck < 60) {
+            ageMessage = "成年人";
+        } else {
+            ageMessage = "老年人";
+        }
+        
+        // switch 语句
+        let day = 3;
+        let dayName = "";
+        
+        switch (day) {
+            case 1:
+                dayName = "星期一";
+                break;
+            case 2:
+                dayName = "星期二";
+                break;
+            case 3:
+                dayName = "星期三";
+                break;
+            case 4:
+                dayName = "星期四";
+                break;
+            case 5:
+                dayName = "星期五";
+                break;
+            case 6:
+                dayName = "星期六";
+                break;
+            case 7:
+                dayName = "星期日";
+                break;
+            default:
+                dayName = "无效日期";
+        }
+        
+        // for 循环
+        let numbers = [];
+        for (let i = 1; i <= 5; i++) {
+            numbers.push(i);
+        }
+        
+        // while 循环
+        let countdown = 5;
+        let countdownNumbers = [];
+        while (countdown > 0) {
+            countdownNumbers.push(countdown);
+            countdown--;
+        }
+        
+        let flowResult = document.getElementById('flowResult');
+        flowResult.innerHTML = `
+            <strong>流程控制：</strong><br>
+            年龄 ${ageCheck} 是：${ageMessage}<br>
+            第 ${day} 天是：${dayName}<br>
+            for 循环生成的数字：${numbers}<br>
+            while 循环倒计时：${countdownNumbers}
+        `;
+        
+        console.log("Age Message:", ageMessage);
+        console.log("Day Name:", dayName);
+        console.log("For Loop Numbers:", numbers);
+        console.log("While Loop Countdown:", countdownNumbers);
+
+        // 4. 函数
+        console.log("\n=== 函数 ===");
+        
+        // 函数声明
+        function add(a, b) {
+            return a + b;
+        }
+        
+        // 函数表达式
+        const subtract = function(a, b) {
+            return a - b;
+        };
+        
+        // 箭头函数
+        const multiply = (a, b) => a * b;
+        
+        // 带默认参数的函数
+        function greet(name = "Guest") {
+            return `Hello, ${name}!`;
+        }
+        
+        // 调用函数
+        let addResult = add(10, 5);
+        let subtractResult = subtract(10, 5);
+        let multiplyResult = multiply(10, 5);
+        let greetResult1 = greet("Alice");
+        let greetResult2 = greet();
+        
+        let funcResult = document.getElementById('funcResult');
+        funcResult.innerHTML = `
+            <strong>函数：</strong><br>
+            add(10, 5) = ${addResult}<br>
+            subtract(10, 5) = ${subtractResult}<br>
+            multiply(10, 5) = ${multiplyResult}<br>
+            greet("Alice") = ${greetResult1}<br>
+            greet() = ${greetResult2}
+        `;
+        
+        console.log("Add Result:", addResult);
+        console.log("Subtract Result:", subtractResult);
+        console.log("Multiply Result:", multiplyResult);
+        console.log("Greet Result 1:", greetResult1);
+        console.log("Greet Result 2:", greetResult2);
+    </script>
+</body>
+
+</html>
